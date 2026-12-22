@@ -14,7 +14,7 @@ def client(tmp_path, monkeypatch):
     ("Ngozi Eze", "Payments"), ("Kemi Ade", "Risk")])
   conn.commit()
   conn.close()
-  monkeypatch.seattr(app, "DB", str(db))
+  monkeypatch.setattr(app, "DB", str(db))
   return app.app.test_client()
 
 def test_lookup_finds_staff(client):
